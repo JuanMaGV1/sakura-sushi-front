@@ -1,44 +1,66 @@
-import { useEffect, useState } from 'react';
-import { getMenuDisponible } from './services/platoService';
+import { apiClient } from '../../../config/axiosClient';
 
-export default function MenuPage() {
-  const [platos, setPlatos] = useState([]);
-  const [cargando, setCargando] = useState(true);
+// Datos de prueba (MOCK) basados en un restaurante de sushi
+const PLATOS_MOCK = [
+  {
+    id: 1,
+    nombre: "Sushi Roll California",
+    descripcion: "Cangrejo, aguacate y pepino envueltos en arroz y alga nori.",
+    precio: 24000,
+    categoria: "ROLL",
+    disponible: true
+  },
+  {
+    id: 2,
+    nombre: "Nigiri de Salmón",
+    descripcion: "Finas láminas de salmón fresco sobre una base de arroz avinagrado.",
+    precio: 18000,
+    categoria: "NIGIRI",
+    disponible: true
+  },
+  {
+    id: 3,
+    nombre: "Ramen Tradicional",
+    descripcion: "Sopa de fideos con caldo de cerdo, huevo marinado y cebolla verde.",
+    precio: 32000,
+    categoria: "ENTRADA",
+    disponible: true
+  },
+  {
+    id: 4,
+    nombre: "Yakimeshi de Mariscos",
+    descripcion: "Arroz frito con camarones, calamar y verduras frescas.",
+    precio: 28000,
+    categoria: "ENTRADA",
+    disponible: true
+  },
+  {
+    id: 5,
+    nombre: "Gyozas de Cerdo",
+    descripcion: "Empanadillas japonesas al vapor con relleno de cerdo y jengibre.",
+    precio: 15000,
+    categoria: "ENTRADA",
+    disponible: true
+  },
+  {
+    id: 6,
+    nombre: "Té Verde Frío",
+    descripcion: "Bebida refrescante tradicional japonesa sin azúcar añadida.",
+    precio: 8000,
+    categoria: "BEBIDA",
+    disponible: true
+  }
+];
 
-  useEffect(() => {
-    const cargarMenu = async () => {
-      try {
-        const data = await getMenuDisponible();
-        setPlatos(data);
-      } catch (error) {
-        console.error('Error cargando menú:', error);
-      } finally {
-        setCargando(false);
-      }
-    };
-    cargarMenu();
-  }, []);
-
-  if (cargando) return <div className="p-8 text-center">Cargando Sakura Sushi... 🍣</div>;
-
-  return (
-    <div className="p-8 bg-gray-50 min-h-screen">
-      <h1 className="text-4xl font-bold mb-8 text-center text-pink-600">Menú Sakura Sushi</h1>
-      
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {platos.map((plato) => (
-          <div key={plato.id} className="border rounded-lg p-5 shadow-md bg-white">
-            <h2 className="text-2xl font-semibold">{plato.nombre}</h2>
-            <p className="text-gray-500 mt-2">{plato.descripcion}</p>
-            <div className="flex justify-between items-center mt-4">
-              <span className="text-green-600 font-bold text-xl">${plato.precio}</span>
-              <span className="text-sm bg-pink-100 text-pink-700 px-3 py-1 rounded-full">
-                {plato.categoria}
-              </span>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
+export const getMenuDisponible = async () => {
+  // ---- VERSIÓN REAL (Descomentar cuando Azure tenga base de datos) ----
+  // const response = await apiClient.get('/menu');
+  // return response.data;
+  
+  // ---- VERSIÓN MOCK (Para avanzar con el Front) ----
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(PLATOS_MOCK);
+    }, 500); // Simulamos 0.5s de carga
+  });
+};

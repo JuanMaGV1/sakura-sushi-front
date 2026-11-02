@@ -17,10 +17,30 @@ export function CartProvider({ children }) {
     });
   };
 
+  // Nueva función para bajar cantidad (botón -)
+  const decreaseQuantity = (id) => {
+    setCart((prevCart) => {
+      return prevCart.map(item => {
+        if (item.id === id) {
+          return { ...item, cantidad: item.cantidad - 1 };
+        }
+        return item;
+      }).filter(item => item.cantidad > 0); // Si llega a 0, se borra
+    });
+  };
+
+  // Nueva función para borrar todo el plato (botón basura)
+  const deleteItem = (id) => {
+    setCart((prevCart) => prevCart.filter((item) => item.id !== id));
+  };
+
+  const clearCart = () => setCart([]);
+
   const total = cart.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
 
   return (
-    <CartContext.Provider value={{ cart, addToCart, total }}>
+    // AGREGA clearCart AL VALUE
+    <CartContext.Provider value={{ cart, addToCart, decreaseQuantity, deleteItem, clearCart, total }}>
       {children}
     </CartContext.Provider>
   );
